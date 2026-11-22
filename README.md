@@ -31,7 +31,7 @@ Nachweis einer Wahrscheinlichkeit π durch eine Bernoulli-Folge X_1, X_2, … (F
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen: Strom 38, Testniveau α = 0,05, `tests/test_claims.py` rechnet sie nach (in Bändern von ±0,02 bis ±0,09).
+Alle Zahlen: Zufalls-Seed 38, Testniveau α = 0,05, `tests/test_claims.py` rechnet sie nach (in Bändern von ±0,02 bis ±0,09).
 
 | Netz, p | π | Wald | Wilson | Beta-Folge | asymptotische Folge | absolute Regel: Stopp ohne Ereignis, Abdeckung |
 |---|---|---|---|---|---|---|
@@ -87,7 +87,7 @@ Zahl der Tests: siehe `pytest --collect-only -q tests`.
 | `abr_evaluation.py` | Kennzahlen, Verdikt-Logik, Experimente über feste Ströme |
 | `abr_layout.py` | Fester Kopf (Stylesheet) |
 | `abr_pdf_export.py` | PDF der aktuellen Einstellung |
-| `abr_presets.py` | Permalink (Begrenzen), Presets (Schnellstart in der Seitenleiste, aktives Preset hervorgehoben), Zufallsstrom-Knopf |
+| `abr_presets.py` | Permalink (Begrenzen), Presets (Schnellstart in der Seitenleiste, aktives Preset hervorgehoben), Zufalls-Seed-Knopf |
 | `abr_scenario.py` | Netze, exakte Werte, Eingabeprüfung der Spielwiese |
 | `abr_visualization.py` | Plotly-Abbildungen (Achsen gesperrt) |
 | `requirements-dev.txt` | Laufzeit plus pytest, scipy und networkx |

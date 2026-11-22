@@ -122,8 +122,8 @@ with st.sidebar:
     st.markdown("**Regeln**")
     eps = st.select_slider("Relative Genauigkeit ε der Abbruchregel", options("eps_select"), key="eps_select", format_func=_p_label, help="Die relative Regel hält an, sobald die Halbbreite höchstens ε mal die Schätzung ist.")
     alpha = st.select_slider("Testniveau α", options("alpha_select"), key="alpha_select", format_func=_p_label, help="Der Monte-Carlo-Test lehnt ab, wenn der geschätzte p-Wert höchstens α ist.")
-    seed = st.number_input("Zufallsstrom", *bounds("seed_input"), key="seed_input", step=1, help="Welcher feste Strom von Zufallszahlen benutzt wird (SplitMix64).")
-    st.button("🎲 Neuen Strom wählen", width="stretch", on_click=randomize_seed)
+    seed = st.number_input("Zufalls-Seed", *bounds("seed_input"), key="seed_input", step=1, help="Welcher feste Zufalls-Seed (Strom von Zufallszahlen, SplitMix64) benutzt wird.")
+    st.button("🎲 Neuen Zufalls-Seed wählen", width="stretch", on_click=randomize_seed)
 
 sync_query_params({"netz_select": netz, "p_select": float(p), "tobs_select": int(tobs), "eps_select": float(eps), "alpha_select": float(alpha), "seed_input": int(seed)})
 
@@ -277,19 +277,19 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/hinsehen-aufhoeren-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist eine Folge von Ja-Nein-Ausgängen $X_1, X_2, \dots$ mit unbekannter Wahrscheinlichkeit $\pi$. Gesucht ist ein Bereich für $\pi$, der die Wahrheit mit Wahrscheinlichkeit mindestens $1-\alpha$ enthält, und zwar auch dann, wenn man nach jeder Probe nachsieht und beliebig anhält.
+**Lesehilfe.** Gegeben ist eine Folge von Ja-Nein-Ausgängen $X_1, X_2, \dots$ mit unbekannter Wahrscheinlichkeit $\pi$. Gesucht ist ein Bereich für $\pi$, der die Wahrheit mit Wahrscheinlichkeit mindestens $1-\alpha$ enthält, und zwar auch dann, wenn man nach jedem Versuch nachsieht und beliebig anhält.
 
 | Symbol | Bedeutung |
 |---|---|
-| $X_i$ | Ausgang der $i$-ten Probe (1 = Ereignis, 0 = kein Ereignis) |
-| $S_n$, $\hat p_n$ | Zahl der Ereignisse nach $n$ Proben und Anteil $S_n/n$ |
+| $X_i$ | Ausgang des $i$-ten Versuchs (1 = Ereignis, 0 = kein Ereignis) |
+| $S_n$, $\hat p_n$ | Zahl der Ereignisse nach $n$ Versuchen und Anteil $S_n/n$ |
 | $\pi$ | wahre Wahrscheinlichkeit des Ereignisses (bzw. der exakte p-Wert beim Test) |
 | $z$ | Quantil der Normalverteilung zum gewählten Niveau |
 | $\alpha$ | zugesagte Fehlerwahrscheinlichkeit (bzw. Testniveau) |
 | $L_n(m)$ | Verhältnis der Mischwahrscheinlichkeit zur Wahrscheinlichkeit unter $\pi=m$ |
 | $B$ | Beta-Funktion |
 | $\varepsilon$, $n^*$ | geforderte relative Genauigkeit, Orakelumfang (Umfang, der bei bekanntem $\pi$ nötig wäre) |
-| $k$, $n_k$ | Zahl der Ereignisse, bei der man anhält, und Zahl der Proben bis dahin |
+| $k$, $n_k$ | Zahl der Ereignisse, bei der man anhält, und Zahl der Versuche bis dahin |
 
 [Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/hinsehen-aufhoeren-erklaert.html#fachleute)
         """

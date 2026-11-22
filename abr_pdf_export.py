@@ -27,7 +27,7 @@ def build_pdf(settings: Settings, a: Analysis) -> bytes:
     pdf.cell(0, 9, _s("Abbruchregeln: wann man aufhören darf"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
     pdf.multi_cell(0, 5, _s(f"{a.label}. Ausfallwahrscheinlichkeit (exakt aus der Aufzählung aller Kantenmengen) π = {pi_text(a.pi)}; exakter p-Wert der Komponentenzahl (T >= {settings.tobs}) {pi_text(a.pi_test)}. "
-                            f"{de(a.peek_reps, 0)} Läufe, Hinsehen bei jedem n von {a.peek_n0} bis {de(a.peek_n, 0)}, Strom {settings.seed}. Alles simuliert, die Wahrheit ist exakt."), new_x="LMARGIN", new_y="NEXT")
+                            f"{de(a.peek_reps, 0)} Läufe, Hinsehen bei jedem n von {a.peek_n0} bis {de(a.peek_n, 0)}, Zufalls-Seed {settings.seed}. Alles simuliert, die Wahrheit ist exakt."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
     heads = ("Folge", "irgendwann außerhalb", "außerhalb bei n=1000", "Breite/Wald (n=1000)")
     widths = (60, 40, 40, 40)
