@@ -1,7 +1,7 @@
 """Jede Zahl der README, nachgerechnet über dieselben Auswertungsfunktionen wie in der App (DEMO-PLAYBOOK §4).
 
 Exakte Zahlen (Aufzählung aller Kantenmengen) mit engen Bändern. Gemessene Zahlen stammen aus festen Strömen (Strom 38; 1.000 Pfade beim Hinsehen, 2.000 Läufe bei den Abbruchregeln und Tests) und sind
-reproduzierbar; sie stehen hier mit Bändern, die das Rauschen (Anteile auf etwa ±0,02 genau) und kleine Plattformunterschiede der Binomialziehung abdecken."""
+reproduzierbar; sie stehen hier mit Bändern, die das Rauschen (Standardfehler eines Anteils höchstens 0,016) und kleine Plattformunterschiede der Binomialziehung abdecken."""
 
 import pytest
 
@@ -155,3 +155,13 @@ def test_absolute_regel_bei_weiteren_netzen():
     assert _near(r["zero"], 0.19, 0.05) and _near(r["cov"], 0.760, 0.06)
     r = ev.stop_experiment(_a("3x3 p0.7").pi, 0.2, S.seed)["rows"]["abs_wald"]
     assert r["zero"] == 0.0 and 0.93 < r["cov"] < 0.98
+
+
+def test_hoeffding_width_ratio_range_over_all_nets_and_p():
+    """README: über alle drei Netze und alle wählbaren p ist die Hoeffding-Folge 1,55- bis 9,81-mal so breit wie Wald."""
+    ratios = []
+    for netz in C.NETZE:
+        for p in C.P_CHOICES:
+            pi = ev.pi_values(netz, p, 2)[0]
+            ratios += [w["hoeffding"] / w["wald"] for w in ev.width_table(pi) if w["wald"] > 0]
+    assert min(ratios) == pytest.approx(1.55, abs=0.01) and max(ratios) == pytest.approx(9.81, abs=0.01)

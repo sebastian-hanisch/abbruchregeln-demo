@@ -266,8 +266,8 @@ die Binomial-Zuwächse auf dem Prüfgitter ziehen mit `numpy.random.Generator` b
 **Grenzen.** Gemessen werden nur **Bernoulli-Folgen**, keine Mittelwerte stetiger Größen mit geschätzter Streuung (dort gelten die Aussagen zur asymptotischen Folge). Es gibt eine Beta-Mischung (Beta(½, ½)) und eine Abstimmung (n* = 1.000) für die Hoeffding-Mischung und die asymptotische Folge; die Wetten-Folgen von Waudby-Smith und Ramdas
 und der Test von Fischer und Ramdas sind **nicht gebaut**, ebenso Gandys Algorithmus; die Konfidenzfolgen-Entscheidung in Experiment 5 ist ein eigenes, verwandtes Verfahren. Beim Stopp wird auf einem geometrischen Prüfgitter geprüft (gültig, aber gröber als bei jedem n).
 
-**Bekannte Probleme und Unsicherheiten.** Die Wiederholungen (1.000 bis 2.000 je Zelle) lassen Anteile auf etwa ±0,02 genau; die Risiken im Experiment 5 rauschen entsprechend. Die Kosten der Konfidenzfolgen-Entscheidung sind bei π = α unbegrenzt und bei π nahe α nur bis zur Höchstzahl gemessen.
-Die Literaturangaben (Waudby-Smith u. a. 2024, Gandy 2009, Fischer und Ramdas 2024) sind nur im Abstract eingesehen; die Beta-Mischung ist eine Ville-Folge aus dem Gedächtnis (Robbins-Mischungsargument), die Schranke wird per Simulation geprüft. Die Oberfläche ist mit AppTest geprüft und im Browser angesehen, nicht mit echtem Mausklick auf jedem Gerät.
+**Bekannte Probleme und Unsicherheiten.** Ein Anteil aus 1.000 bis 2.000 Wiederholungen hat einen Standardfehler von höchstens 0,016 (95-%-Bereich bis etwa ±0,03); das gilt auch für die Risiken im Experiment 5. Die Kosten der Konfidenzfolgen-Entscheidung sind bei π = α unbegrenzt und bei π nahe α nur bis zur Höchstzahl gemessen.
+Dass die Beta-Mischung eine Ville-Folge ist, steht bei Howard u. a. (2021, mit Verweis auf Ville 1939 und Robbins 1970); die Schranke wird zusätzlich per Simulation geprüft. Die Oberfläche ist mit AppTest geprüft und im Browser angesehen, nicht mit echtem Mausklick auf jedem Gerät.
         """
     )
 
@@ -307,11 +307,11 @@ Hoeffding-Mischung: Mischung über $\lambda\sim N(0,\tau^2)$ der subgaußschen E
 
 **Abbruchregeln.** Relativ: halte bei $\hat p>0$ und $h_n\le\varepsilon\hat p_n$; Orakelumfang $n^*=z^2(1-\pi)/(\varepsilon^2\pi)$. Absolut: halte bei $h_n\le h$; bei $S_n=0$ ist die Wald-Halbbreite null. Inverse Stichprobe: $n_k$ negativ binomial; $\mathbb E[(k-1)/(n_k-1)]=\pi$ (exakt), $\mathbb E[k/n_k]>\pi$.
 
-**Monte-Carlo-Test.** $\hat p=(1+S_n)/(1+n)$, Ablehnen bei $\hat p\le\alpha$. **Entscheidungsrisiko** $=\mathbb P(\text{Entscheidung}\ne\mathbf 1[\pi\le\alpha])$; beim festen $n$ aus der Binomialverteilung exakt. Besag–Clifford: halte beim $h$-ten Ausschlag (dann $\hat p=h/n$) oder bei $n_{\max}$ (dann $(S+1)/(n_{\max}+1)$).
+**Monte-Carlo-Test.** $\hat p=(1+S_n)/(1+n)$, Ablehnen bei $\hat p\le\alpha$. **Entscheidungsrisiko** $=\mathbb P(\text{Entscheidung}\ne\mathbf 1[\pi\le\alpha])$; beim festen $n$ ließe es sich exakt aus der Binomialverteilung berechnen, die Tabellen zeigen auch dort den Anteil in 2.000 simulierten Läufen. Besag–Clifford: halte beim $h$-ten Ausschlag (dann $\hat p=h/n$) oder bei $n_{\max}$ (dann $(S+1)/(n_{\max}+1)$).
 Konfidenzfolgen-Entscheidung: halte, sobald $\alpha\notin$ Folge zum Niveau $\delta$; das Risiko ist durch $\delta$ beschränkt, die erwartete Zahl der Schritte wächst bis auf einen logarithmischen Faktor wie $1/(\pi-\alpha)^2$.
 
-**Literatur (aus dem Gedächtnis, wenn nicht anders vermerkt).** Waudby-Smith, Arbour, Sinha, Kennedy und Ramdas 2024, „Time-uniform central limit theory and asymptotic confidence sequences“ (Annals of Statistics; arXiv 2103.06476, nur Abstract eingesehen); Gandy 2009, „Sequential implementation of Monte Carlo tests with uniformly bounded resampling risk“ (JASA; arXiv math/0612488, nur Abstract eingesehen);
-Fischer und Ramdas 2024, „Sequential Monte-Carlo testing by betting“ (arXiv 2401.07365, nur Abstract eingesehen); Besag und Clifford 1991, „Sequential Monte Carlo p-values“ (Biometrika); Robbins 1970 (Mischungsfolgen); Howard, Ramdas, McAuliffe und Sekhon 2021 (Konfidenzfolgen).
+**Literatur.** Waudby-Smith, Arbour, Sinha, Kennedy und Ramdas 2024, „Time-uniform central limit theory and asymptotic confidence sequences“ (Annals of Statistics 52(6); arXiv 2103.06476; asymptotische Folge, Satz 2.2); Howard, Ramdas, McAuliffe und Sekhon 2021, „Time-uniform, nonparametric, nonasymptotic confidence sequences“ (Annals of Statistics 49(2); arXiv 1810.08240; Ville-Ungleichung und Mischungsfolgen, Robbins 1970 ist danach zitiert);
+Gandy 2009, „Sequential implementation of Monte Carlo tests with uniformly bounded resampling risk“ (JASA 104(488); arXiv math/0612488); Fischer und Ramdas, „Sequential Monte-Carlo testing by betting“ (arXiv 2401.07365); Besag und Clifford 1991, „Sequential Monte Carlo p-values“ (Biometrika 78(2), 301–304; zitiert nach Fischer und Ramdas, das Original ist nicht gelesen).
         """
     )
 
